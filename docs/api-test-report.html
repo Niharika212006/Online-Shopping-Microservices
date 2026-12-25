@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CartNest — API Test Results (17/17 PASS)</title>
+<style>
+  body { font-family: 'Segoe UI', Inter, Arial, sans-serif; background: #FAF9F7; color: #1C2430; margin: 0; padding: 32px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 26px; }
+  .sub { color: #596270; margin: 0 0 20px; }
+  .summary { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  .pill { background: #FFFFFF; border: 1px solid #E6E3DC; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .pill.green { background: #E8F2EE; color: #1F6F5B; border-color: #B7DFD3; }
+  table { width: 100%; border-collapse: collapse; background: #FFFFFF; border: 1px solid #E6E3DC; border-radius: 12px; overflow: hidden; font-size: 13px; }
+  th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #E6E3DC; vertical-align: top; }
+  th { background: #F3F2EE; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #596270; }
+  code { background: #F3F2EE; padding: 2px 5px; border-radius: 4px; font-size: 12px; color: #1C2430; }
+  pre { margin: 0; max-width: 420px; white-space: pre-wrap; word-break: break-word; font-size: 11.5px; color: #334155; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .badge.pass { background: #E8F2EE; color: #1F6F5B; }
+  .badge.fail { background: #FEE4E2; color: #B42318; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>CartNest — API Test Execution Report</h1>
+  <p class="sub">All endpoints from <code>Online-Shopping-Microservices.postman_collection.json</code> executed live on 24-12-2026.</p>
+  <div class="summary">
+    <span class="pill green">17 / 17 Passed</span>
+    <span class="pill">Product Service: :8081</span>
+    <span class="pill">API Gateway: :8085</span>
+    <span class="pill">Eureka: :8761</span>
+  </div>
+  <table>
+    <thead><tr><th>Service</th><th>Request</th><th>Status</th><th>Response Preview</th></tr></thead>
+    <tbody>
+      <tr><td>Product Service (:8081)</td><td><strong>Get All Products</strong><br><code>GET http://localhost:8081/api/products</code></td><td><span class='badge pass'>200 PASS</span></td><td><pre>[{&quot;id&quot;:1,&quot;name&quot;:&quot;Dell Inspiron Laptop&quot;,&quot;description&quot;:&quot;15.6-inch FHD display, Intel Core i5 13th Gen, 16GB RAM, 512GB SSD. Great for coding and everyday college or office work.&quot;,&quot;category&quot;:&quot;Laptops&quot;,&quot;price&quot;:55000.0,&quot;quant...</pre></td></tr>
+      <tr><td>Product Service (:8081)</td><td><strong>Get Product By ID (1)</strong><br><code>GET http://localhost:8081/api/products/1</code></td><td><span class='badge pass'>200 PASS</span></td><td><pre>{&quot;id&quot;:1,&quot;name&quot;:&quot;Dell Inspiron Laptop&quot;,&quot;description&quot;:&quot;15.6-inch FHD display, Intel Core i5 13th Gen, 16GB RAM, 512GB SSD. Great for coding and everyday college or office work.&quot;,&quot;category&quot;:&quot;Laptops&quot;,&quot;price&quot;:55000.0,&quot;quanti...</pre></td></tr>
+      <tr><td>Product Service (:8081)</td><td><strong>Add Product</strong><br><code>POST http://localhost:8081/api/products</code></td><td><span class='badge pass'>201 PASS</span></td><td><pre>{&quot;id&quot;:10,&quot;name&quot;:&quot;Postman Test Lamp&quot;,&quot;description&quot;:&quot;Warm LED desk lamp&quot;,&quot;category&quot;:&quot;Accessories&quot;,&quot;price&quot;:1499.0,&quot;quantity&quot;:6,&quot;imageUrl&quot;:&quot;/images/keyboard.jpg&quot;}</pre></td></tr>
+      <tr><td>Product Service (:8081)</td><td><strong>Update Product (10)</strong><br><code>PUT http://localhost:8081/api/products/10</code></td><td><span class='badge pass'>200 PASS</span></td><td><pre>{&quot;id&quot;:10,&quot;name&quot;:&quot;Postman Test Lamp Pro&quot;,&quot;description&quot;:&quot;Dimmable LED desk lamp&quot;,&quot;category&quot;:&quot;Accessories&quot;,&quot;price&quot;:1799.0,&quot;quantity&quot;:10,&quot;imageUrl&quot;:&quot;/images/keyboard.jpg&quot;}</pre></td></tr>
+      <tr><td>Product Service (:8081)</td><td><strong>Delete Product (10)</strong><br><code>DELETE http://localhost:8081/api/products/10</code></td><td><span class='badge pass'>204 PASS</span></td><td><pre></pre></td></tr>
+      <tr><td>User Service (:8085)</td><td><strong>Register User</strong><br><code>POST http://localhost:8085/api/users</code></td><td><span class='badge pass'>201 PASS</span></td><td><pre>{&quot;id&quot;:3,&quot;name&quot;:&quot;Kiran Patel&quot;,&quot;email&quot;:&quot;demo.postman@example.com&quot;,&quot;phone&quot;:&quot;9898989898&quot;,&quot;address&quot;:&quot;14 Indiranagar, Bengaluru&quot;,&quot;role&quot;:&quot;CUSTOMER&quot;,&quot;createdAt&quot;:&quot;2026-12-24T11:28:47.4726278&quot;}</pre></td></tr>
+      <tr><td>User Service (:8085)</td><td><strong>Login User</strong><br><code>POST http://localhost:8085/api/users/login</code></td><td><span class='badge pass'>200 PASS</span></td><td><pre>{&quot;id&quot;:1,&quot;name&quot;:&quot;Aarav Sharma&quot;,&quot;email&quot;:&quot;aarav.sharma@example.com&quot;,&quot;phone&quot;:&quot;9876543210&quot;,&quot;address&quot;:&quot;42 MG Road, Bengaluru, Karnataka&quot;,&quot;role&quot;:&quot;CUSTOMER&quot;,&quot;createdAt&quot;:&quot;2026-12-24T16:17:38&quot;}</pre></td></tr>
+      <tr><td>User Service (:8085)</td><td><strong>Get All Users</strong><br><code>GET http://localhost:8085/api/users</code></td><td><span class='badge pass'>200 PASS</span></td><td><pre>[{&quot;id&quot;:1,&quot;name&quot;:&quot;Aarav Sharma&quot;,&quot;email&quot;:&quot;aarav.sharma@example.com&quot;,&quot;phone&quot;:&quot;9876543210&quot;,&quot;address&quot;:&quot;42 MG Road, Bengaluru, Karnataka&quot;,&quot;role&quot;:&quot;CUSTOMER&quot;,&quot;createdAt&quot;:&quot;2026-12-24T16:17:38&quot;},{&quot;id&quot;:2,&quot;name&quot;:&quot;Niharika Reddy&quot;,&quot;em...</pre></td></tr>
+      <tr><td>User Service (:8085)</td><td><strong>Get User By ID (1)</strong><br><code>GET http://localhost:8085/api/users/1</code></td><td><span class='badge pass'>200 PASS</span></td><td><pre>{&quot;id&quot;:1,&quot;name&quot;:&quot;Aarav Sharma&quot;,&quot;email&quot;:&quot;aarav.sharma@example.com&quot;,&quot;phone&quot;:&quot;9876543210&quot;,&quot;address&quot;:&quot;42 MG Road, Bengaluru, Karnataka&quot;,&quot;role&quot;:&quot;CUSTOMER&quot;,&quot;createdAt&quot;:&quot;2026-12-24T16:17:38&quot;}</pre></td></tr>
+      <tr><td>User Service (:8085)</td><td><strong>Update User (3)</strong><br><code>PUT http://localhost:8085/api/users/3</code></td><td><span class='badge pass'>200 PASS</span></td><td><pre>{&quot;id&quot;:3,&quot;name&quot;:&quot;Kiran Patel Updated&quot;,&quot;email&quot;:&quot;demo.postman@example.com&quot;,&quot;phone&quot;:&quot;9898989899&quot;,&quot;address&quot;:&quot;18 Koramangala, Bengaluru&quot;,&quot;role&quot;:&quot;CUSTOMER&quot;,&quot;createdAt&quot;:&quot;2026-12-24T11:28:47&quot;}</pre></td></tr>
+      <tr><td>User Service (:8085)</td><td><strong>Delete User (3)</strong><br><code>DELETE http://localhost:8085/api/users/3</code></td><td><span class='badge pass'>204 PASS</span></td><td><pre></pre></td></tr>
+      <tr><td>Order Service (:8085)</td><td><strong>Get All Orders</strong><br><code>GET http://localhost:8085/api/orders</code></td><td><span class='badge pass'>200 PASS</span></td><td><pre>[{&quot;id&quot;:1,&quot;userId&quot;:1,&quot;customerName&quot;:&quot;Aarav Sharma&quot;,&quot;productId&quot;:1,&quot;productName&quot;:&quot;Dell Inspiron Laptop&quot;,&quot;quantity&quot;:1,&quot;unitPrice&quot;:55000.0,&quot;totalAmount&quot;:55000.0,&quot;shippingAddress&quot;:&quot;42 MG Road, Bengaluru&quot;,&quot;status&quot;:&quot;CONFIRMED&quot;,&quot;...</pre></td></tr>
+      <tr><td>Order Service (:8085)</td><td><strong>Get Order By ID (1)</strong><br><code>GET http://localhost:8085/api/orders/1</code></td><td><span class='badge pass'>200 PASS</span></td><td><pre>{&quot;id&quot;:1,&quot;userId&quot;:1,&quot;customerName&quot;:&quot;Aarav Sharma&quot;,&quot;productId&quot;:1,&quot;productName&quot;:&quot;Dell Inspiron Laptop&quot;,&quot;quantity&quot;:1,&quot;unitPrice&quot;:55000.0,&quot;totalAmount&quot;:55000.0,&quot;shippingAddress&quot;:&quot;42 MG Road, Bengaluru&quot;,&quot;status&quot;:&quot;CONFIRMED&quot;,&quot;p...</pre></td></tr>
+      <tr><td>Order Service (:8085)</td><td><strong>Update Order Status (1 -&gt; CONFIRMED)</strong><br><code>PUT http://localhost:8085/api/orders/1/status</code></td><td><span class='badge pass'>200 PASS</span></td><td><pre>{&quot;id&quot;:1,&quot;userId&quot;:1,&quot;customerName&quot;:&quot;Aarav Sharma&quot;,&quot;productId&quot;:1,&quot;productName&quot;:&quot;Dell Inspiron Laptop&quot;,&quot;quantity&quot;:1,&quot;unitPrice&quot;:55000.0,&quot;totalAmount&quot;:55000.0,&quot;shippingAddress&quot;:&quot;42 MG Road, Bengaluru&quot;,&quot;status&quot;:&quot;CONFIRMED&quot;,&quot;p...</pre></td></tr>
+      <tr><td>Payment Service (:8085)</td><td><strong>Get All Payments</strong><br><code>GET http://localhost:8085/api/payments</code></td><td><span class='badge pass'>200 PASS</span></td><td><pre>[{&quot;id&quot;:1,&quot;orderId&quot;:1,&quot;userId&quot;:1,&quot;amount&quot;:55000.0,&quot;paymentMethod&quot;:&quot;UPI&quot;,&quot;transactionRef&quot;:&quot;TXN-A50EC71C&quot;,&quot;status&quot;:&quot;SUCCESS&quot;,&quot;paymentDate&quot;:&quot;2026-12-24T10:55:21&quot;}]</pre></td></tr>
+      <tr><td>Payment Service (:8085)</td><td><strong>Get Payment By ID (1)</strong><br><code>GET http://localhost:8085/api/payments/1</code></td><td><span class='badge pass'>200 PASS</span></td><td><pre>{&quot;id&quot;:1,&quot;orderId&quot;:1,&quot;userId&quot;:1,&quot;amount&quot;:55000.0,&quot;paymentMethod&quot;:&quot;UPI&quot;,&quot;transactionRef&quot;:&quot;TXN-A50EC71C&quot;,&quot;status&quot;:&quot;SUCCESS&quot;,&quot;paymentDate&quot;:&quot;2026-12-24T10:55:21&quot;}</pre></td></tr>
+      <tr><td>Payment Service (:8085)</td><td><strong>Get Payment By Order ID (1)</strong><br><code>GET http://localhost:8085/api/payments/order/1</code></td><td><span class='badge pass'>200 PASS</span></td><td><pre>{&quot;id&quot;:1,&quot;orderId&quot;:1,&quot;userId&quot;:1,&quot;amount&quot;:55000.0,&quot;paymentMethod&quot;:&quot;UPI&quot;,&quot;transactionRef&quot;:&quot;TXN-A50EC71C&quot;,&quot;status&quot;:&quot;SUCCESS&quot;,&quot;paymentDate&quot;:&quot;2026-12-24T10:55:21&quot;}</pre></td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "Online Shopping Microservices (CartNest)",
+    "description": "Postman collection covering all 6 Spring Boot microservices (direct ports and API Gateway :8080).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gatewayUrl", "value": "http://localhost:8085", "description": "Defaulted to 8085 because port 8080 is used by httpd on this PC. Change to http://localhost:8080 if 8080 is free." },
+    { "key": "productUrl", "value": "http://localhost:8081" },
+    { "key": "userUrl", "value": "http://localhost:8082" },
+    { "key": "orderUrl", "value": "http://localhost:8083" },
+    { "key": "paymentUrl", "value": "http://localhost:8084" }
+  ],
+  "item": [
+    {
+      "name": "1. Product Service (Direct :8081)",
+      "item": [
+        {
+          "name": "Add Product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laptop\",\n  \"description\": \"Dell Inspiron Laptop\",\n  \"category\": \"Laptops\",\n  \"price\": 55000,\n  \"quantity\": 10,\n  \"imageUrl\": \"/images/laptop-dell.jpg\"\n}"
+            },
+            "url": "{{productUrl}}/api/products"
+          }
+        },
+        {
+          "name": "Get All Products",
+          "request": { "method": "GET", "url": "{{productUrl}}/api/products" }
+        },
+        {
+          "name": "Get Product By ID",
+          "request": { "method": "GET", "url": "{{productUrl}}/api/products/1" }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"HP Laptop\",\n  \"description\": \"HP Pavilion Laptop\",\n  \"category\": \"Laptops\",\n  \"price\": 60000,\n  \"quantity\": 15,\n  \"imageUrl\": \"/images/laptop-hp.jpg\"\n}"
+            },
+            "url": "{{productUrl}}/api/products/1"
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": { "method": "DELETE", "url": "{{productUrl}}/api/products/1" }
+        }
+      ]
+    },
+    {
+      "name": "2. User Service (via Gateway)",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kiran Patel\",\n  \"email\": \"kiran.patel@example.com\",\n  \"password\": \"kiran123\",\n  \"phone\": \"9898989898\",\n  \"address\": \"14 Indiranagar, Bengaluru\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/users"
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"aarav.sharma@example.com\",\n  \"password\": \"pass1234\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/users/login"
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": { "method": "GET", "url": "{{gatewayUrl}}/api/users" }
+        },
+        {
+          "name": "Get User By ID",
+          "request": { "method": "GET", "url": "{{gatewayUrl}}/api/users/1" }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"phone\": \"9876543210\",\n  \"address\": \"42 MG Road, Bengaluru, Karnataka\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/users/1"
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": { "method": "DELETE", "url": "{{gatewayUrl}}/api/users/3" }
+        }
+      ]
+    },
+    {
+      "name": "3. Order Service (via Gateway)",
+      "item": [
+        {
+          "name": "Place Order (Calls User, Product & Payment via Feign)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"productId\": 1,\n  \"quantity\": 1,\n  \"shippingAddress\": \"42 MG Road, Bengaluru\",\n  \"paymentMethod\": \"UPI\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Get All Orders",
+          "request": { "method": "GET", "url": "{{gatewayUrl}}/api/orders" }
+        },
+        {
+          "name": "Get Order By ID",
+          "request": { "method": "GET", "url": "{{gatewayUrl}}/api/orders/1" }
+        },
+        {
+          "name": "Update Order Status",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SHIPPED\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/orders/1/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Payment Service (via Gateway)",
+      "item": [
+        {
+          "name": "Process Simulated Payment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": 1,\n  \"userId\": 1,\n  \"amount\": 55000,\n  \"paymentMethod\": \"UPI\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/payments"
+          }
+        },
+        {
+          "name": "Get All Payments",
+          "request": { "method": "GET", "url": "{{gatewayUrl}}/api/payments" }
+        },
+        {
+          "name": "Get Payment By ID",
+          "request": { "method": "GET", "url": "{{gatewayUrl}}/api/payments/1" }
+        },
+        {
+          "name": "Get Payment By Order ID",
+          "request": { "method": "GET", "url": "{{gatewayUrl}}/api/payments/order/1" }
+        }
+      ]
+    }
+  ]
+}

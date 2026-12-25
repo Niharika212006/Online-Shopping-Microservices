@@ -1,0 +1,159 @@
+﻿[
+    {
+        "Group":  "Product Service (:8081)",
+        "Test":  "Get All Products",
+        "Method":  "GET",
+        "Url":  "http://localhost:8081/api/products",
+        "Status":  200,
+        "Result":  "PASS",
+        "Preview":  "[{\"id\":1,\"name\":\"Dell Inspiron Laptop\",\"description\":\"15.6-inch FHD display, Intel Core i5 13th Gen, 16GB RAM, 512GB SSD. Great for coding and everyday college or office work.\",\"category\":\"Laptops\",\"price\":55000.0,\"quant..."
+    },
+    {
+        "Group":  "Product Service (:8081)",
+        "Test":  "Get Product By ID (1)",
+        "Method":  "GET",
+        "Url":  "http://localhost:8081/api/products/1",
+        "Status":  200,
+        "Result":  "PASS",
+        "Preview":  "{\"id\":1,\"name\":\"Dell Inspiron Laptop\",\"description\":\"15.6-inch FHD display, Intel Core i5 13th Gen, 16GB RAM, 512GB SSD. Great for coding and everyday college or office work.\",\"category\":\"Laptops\",\"price\":55000.0,\"quanti..."
+    },
+    {
+        "Group":  "Product Service (:8081)",
+        "Test":  "Add Product",
+        "Method":  "POST",
+        "Url":  "http://localhost:8081/api/products",
+        "Status":  201,
+        "Result":  "PASS",
+        "Preview":  "{\"id\":10,\"name\":\"Postman Test Lamp\",\"description\":\"Warm LED desk lamp\",\"category\":\"Accessories\",\"price\":1499.0,\"quantity\":6,\"imageUrl\":\"/images/keyboard.jpg\"}"
+    },
+    {
+        "Group":  "Product Service (:8081)",
+        "Test":  "Update Product (10)",
+        "Method":  "PUT",
+        "Url":  "http://localhost:8081/api/products/10",
+        "Status":  200,
+        "Result":  "PASS",
+        "Preview":  "{\"id\":10,\"name\":\"Postman Test Lamp Pro\",\"description\":\"Dimmable LED desk lamp\",\"category\":\"Accessories\",\"price\":1799.0,\"quantity\":10,\"imageUrl\":\"/images/keyboard.jpg\"}"
+    },
+    {
+        "Group":  "Product Service (:8081)",
+        "Test":  "Delete Product (10)",
+        "Method":  "DELETE",
+        "Url":  "http://localhost:8081/api/products/10",
+        "Status":  204,
+        "Result":  "PASS",
+        "Preview":  [
+
+                    ]
+    },
+    {
+        "Group":  "User Service (:8085)",
+        "Test":  "Register User",
+        "Method":  "POST",
+        "Url":  "http://localhost:8085/api/users",
+        "Status":  201,
+        "Result":  "PASS",
+        "Preview":  "{\"id\":3,\"name\":\"Kiran Patel\",\"email\":\"demo.postman@example.com\",\"phone\":\"9898989898\",\"address\":\"14 Indiranagar, Bengaluru\",\"role\":\"CUSTOMER\",\"createdAt\":\"2026-12-24T11:28:47.4726278\"}"
+    },
+    {
+        "Group":  "User Service (:8085)",
+        "Test":  "Login User",
+        "Method":  "POST",
+        "Url":  "http://localhost:8085/api/users/login",
+        "Status":  200,
+        "Result":  "PASS",
+        "Preview":  "{\"id\":1,\"name\":\"Aarav Sharma\",\"email\":\"aarav.sharma@example.com\",\"phone\":\"9876543210\",\"address\":\"42 MG Road, Bengaluru, Karnataka\",\"role\":\"CUSTOMER\",\"createdAt\":\"2026-12-24T16:17:38\"}"
+    },
+    {
+        "Group":  "User Service (:8085)",
+        "Test":  "Get All Users",
+        "Method":  "GET",
+        "Url":  "http://localhost:8085/api/users",
+        "Status":  200,
+        "Result":  "PASS",
+        "Preview":  "[{\"id\":1,\"name\":\"Aarav Sharma\",\"email\":\"aarav.sharma@example.com\",\"phone\":\"9876543210\",\"address\":\"42 MG Road, Bengaluru, Karnataka\",\"role\":\"CUSTOMER\",\"createdAt\":\"2026-12-24T16:17:38\"},{\"id\":2,\"name\":\"Niharika Reddy\",\"em..."
+    },
+    {
+        "Group":  "User Service (:8085)",
+        "Test":  "Get User By ID (1)",
+        "Method":  "GET",
+        "Url":  "http://localhost:8085/api/users/1",
+        "Status":  200,
+        "Result":  "PASS",
+        "Preview":  "{\"id\":1,\"name\":\"Aarav Sharma\",\"email\":\"aarav.sharma@example.com\",\"phone\":\"9876543210\",\"address\":\"42 MG Road, Bengaluru, Karnataka\",\"role\":\"CUSTOMER\",\"createdAt\":\"2026-12-24T16:17:38\"}"
+    },
+    {
+        "Group":  "User Service (:8085)",
+        "Test":  "Update User (3)",
+        "Method":  "PUT",
+        "Url":  "http://localhost:8085/api/users/3",
+        "Status":  200,
+        "Result":  "PASS",
+        "Preview":  "{\"id\":3,\"name\":\"Kiran Patel Updated\",\"email\":\"demo.postman@example.com\",\"phone\":\"9898989899\",\"address\":\"18 Koramangala, Bengaluru\",\"role\":\"CUSTOMER\",\"createdAt\":\"2026-12-24T11:28:47\"}"
+    },
+    {
+        "Group":  "User Service (:8085)",
+        "Test":  "Delete User (3)",
+        "Method":  "DELETE",
+        "Url":  "http://localhost:8085/api/users/3",
+        "Status":  204,
+        "Result":  "PASS",
+        "Preview":  [
+
+                    ]
+    },
+    {
+        "Group":  "Order Service (:8085)",
+        "Test":  "Get All Orders",
+        "Method":  "GET",
+        "Url":  "http://localhost:8085/api/orders",
+        "Status":  200,
+        "Result":  "PASS",
+        "Preview":  "[{\"id\":1,\"userId\":1,\"customerName\":\"Aarav Sharma\",\"productId\":1,\"productName\":\"Dell Inspiron Laptop\",\"quantity\":1,\"unitPrice\":55000.0,\"totalAmount\":55000.0,\"shippingAddress\":\"42 MG Road, Bengaluru\",\"status\":\"CONFIRMED\",\"..."
+    },
+    {
+        "Group":  "Order Service (:8085)",
+        "Test":  "Get Order By ID (1)",
+        "Method":  "GET",
+        "Url":  "http://localhost:8085/api/orders/1",
+        "Status":  200,
+        "Result":  "PASS",
+        "Preview":  "{\"id\":1,\"userId\":1,\"customerName\":\"Aarav Sharma\",\"productId\":1,\"productName\":\"Dell Inspiron Laptop\",\"quantity\":1,\"unitPrice\":55000.0,\"totalAmount\":55000.0,\"shippingAddress\":\"42 MG Road, Bengaluru\",\"status\":\"CONFIRMED\",\"p..."
+    },
+    {
+        "Group":  "Order Service (:8085)",
+        "Test":  "Update Order Status (1 -\u003e CONFIRMED)",
+        "Method":  "PUT",
+        "Url":  "http://localhost:8085/api/orders/1/status",
+        "Status":  200,
+        "Result":  "PASS",
+        "Preview":  "{\"id\":1,\"userId\":1,\"customerName\":\"Aarav Sharma\",\"productId\":1,\"productName\":\"Dell Inspiron Laptop\",\"quantity\":1,\"unitPrice\":55000.0,\"totalAmount\":55000.0,\"shippingAddress\":\"42 MG Road, Bengaluru\",\"status\":\"CONFIRMED\",\"p..."
+    },
+    {
+        "Group":  "Payment Service (:8085)",
+        "Test":  "Get All Payments",
+        "Method":  "GET",
+        "Url":  "http://localhost:8085/api/payments",
+        "Status":  200,
+        "Result":  "PASS",
+        "Preview":  "[{\"id\":1,\"orderId\":1,\"userId\":1,\"amount\":55000.0,\"paymentMethod\":\"UPI\",\"transactionRef\":\"TXN-A50EC71C\",\"status\":\"SUCCESS\",\"paymentDate\":\"2026-12-24T10:55:21\"}]"
+    },
+    {
+        "Group":  "Payment Service (:8085)",
+        "Test":  "Get Payment By ID (1)",
+        "Method":  "GET",
+        "Url":  "http://localhost:8085/api/payments/1",
+        "Status":  200,
+        "Result":  "PASS",
+        "Preview":  "{\"id\":1,\"orderId\":1,\"userId\":1,\"amount\":55000.0,\"paymentMethod\":\"UPI\",\"transactionRef\":\"TXN-A50EC71C\",\"status\":\"SUCCESS\",\"paymentDate\":\"2026-12-24T10:55:21\"}"
+    },
+    {
+        "Group":  "Payment Service (:8085)",
+        "Test":  "Get Payment By Order ID (1)",
+        "Method":  "GET",
+        "Url":  "http://localhost:8085/api/payments/order/1",
+        "Status":  200,
+        "Result":  "PASS",
+        "Preview":  "{\"id\":1,\"orderId\":1,\"userId\":1,\"amount\":55000.0,\"paymentMethod\":\"UPI\",\"transactionRef\":\"TXN-A50EC71C\",\"status\":\"SUCCESS\",\"paymentDate\":\"2026-12-24T10:55:21\"}"
+    }
+]

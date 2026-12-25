@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CartNest — Everyday Tech &amp; Essentials</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%231F6F5B'/%3E%3Cpath d='M8.5 11.5h11l-1.1 7.2a2 2 0 0 1-2 1.7H11.6a2 2 0 0 1-2-1.7L8.5 11.5Z' fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M11.2 11.5V10a2.8 2.8 0 0 1 5.6 0v1.5' fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#shop" class="brand" id="brand-home" aria-label="CartNest home">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="8" fill="#1F6F5B"/>
+          <path d="M8.5 11.5h11l-1.1 7.2a2 2 0 0 1-2 1.7H11.6a2 2 0 0 1-2-1.7L8.5 11.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M11.2 11.5V10a2.8 2.8 0 0 1 5.6 0v1.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">CartNest</span>
+      </a>
+
+      <search class="header-search">
+        <form id="search-form" role="search">
+          <label for="search-input" class="visually-hidden">Search products</label>
+          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input id="search-input" name="q" type="search" placeholder="Search laptops, audio, accessories..." autocorrect="off" autocapitalize="none" spellcheck="false">
+        </form>
+      </search>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-link is-active" data-view="shop" aria-current="page">Shop</button>
+        <button type="button" class="nav-link" data-view="orders">Orders</button>
+        <button type="button" class="nav-link" data-view="manage">Manage</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-account" id="account-btn" aria-haspopup="dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/>
+          </svg>
+          <span id="account-label">Sign in</span>
+        </button>
+
+        <button type="button" class="btn-cart" id="cart-btn" aria-label="Open shopping bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 8h12l-1 12H7L6 8Z" stroke-linejoin="round"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" stroke-linecap="round"/>
+          </svg>
+          <span class="cart-text">Bag</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- SHOP VIEW -->
+    <section id="view-shop" class="view-section">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Free delivery on orders above ₹1,500</p>
+          <h1>Everyday tech, thoughtfully chosen.</h1>
+          <p class="hero-sub">Reliable laptops, wireless audio, and desk essentials — backed by live stock checks and instant simulated checkout.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="hero-browse-btn">Browse products</button>
+            <button type="button" class="btn btn-quiet" data-jump-view="orders">Track an order</button>
+          </div>
+          <div class="hero-trust" aria-label="Store highlights">
+            <span>Direct Gateway routing</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>Real-time MySQL inventory</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>Easy 7-day returns</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="/images/laptop-dell.jpg" alt="Dell Inspiron laptop on studio backdrop" width="460" height="360">
+        </div>
+      </div>
+
+      <div class="catalog-toolbar" id="catalog-section">
+        <div class="category-pills" role="group" aria-label="Filter by category" id="category-pills">
+          <button type="button" class="pill is-active" data-category="All">All</button>
+          <button type="button" class="pill" data-category="Laptops">Laptops</button>
+          <button type="button" class="pill" data-category="Audio">Audio</button>
+          <button type="button" class="pill" data-category="Wearables">Wearables</button>
+          <button type="button" class="pill" data-category="Accessories">Accessories</button>
+        </div>
+
+        <div class="toolbar-right">
+          <span class="result-count" id="result-count">Loading catalog...</span>
+          <label for="sort-select" class="visually-hidden">Sort products</label>
+          <select id="sort-select" class="sort-select">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="product-grid" class="product-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ORDERS VIEW -->
+    <section id="view-orders" class="view-section" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Orders &amp; payments</h1>
+          <p class="page-sub">Live order history fetched from <code>order-service</code> and linked with <code>payment-service</code> transaction records.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="refresh-orders-btn">Refresh</button>
+      </div>
+      <div id="orders-container" class="orders-list"></div>
+    </section>
+
+    <!-- MANAGE / ADMIN VIEW -->
+    <section id="view-manage" class="view-section" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Store management</h1>
+          <p class="page-sub">Add, update, or remove catalog items and monitor connected microservices.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="add-product-btn">+ Add product</button>
+      </div>
+
+      <div class="health-strip" id="service-health" aria-label="Microservices status">
+        <div class="health-item" data-svc="gateway"><span class="status-dot"></span><span id="gw-health-label">API Gateway (:8080)</span></div>
+        <div class="health-item" data-svc="products"><span class="status-dot"></span><span>Product Service (:8081)</span></div>
+        <div class="health-item" data-svc="users"><span class="status-dot"></span><span>User Service (:8082)</span></div>
+        <div class="health-item" data-svc="orders"><span class="status-dot"></span><span>Order Service (:8083)</span></div>
+        <div class="health-item" data-svc="payments"><span class="status-dot"></span><span>Payment Service (:8084)</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Product</th>
+              <th scope="col">Category</th>
+              <th scope="col">Price</th>
+              <th scope="col">Stock</th>
+              <th scope="col" class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="manage-products-body"></tbody>
+        </table>
+      </div>
+
+      <div class="customers-panel">
+        <h2>Registered users</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Role</th>
+              </tr>
+            </thead>
+            <tbody id="manage-users-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>CartNest</strong> — Online Shopping Microservices Demo
+      </div>
+      <div class="footer-links">
+        <a href="http://localhost:8761" target="_blank" rel="noopener">Eureka Registry (:8761)</a>
+        <a href="/api/products" target="_blank" rel="noopener">Products API</a>
+        <a href="/api/orders" target="_blank" rel="noopener">Orders API</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT QUICK VIEW MODAL -->
+  <dialog id="product-dialog" class="modal-dialog product-modal" closedby="any" aria-labelledby="pd-title">
+    <button type="button" class="dialog-close" data-close-dialog="product-dialog" aria-label="Close product details">×</button>
+    <div class="pd-layout">
+      <div class="pd-image-wrap">
+        <img id="pd-img" src="" alt="">
+      </div>
+      <div class="pd-info">
+        <p class="pd-category" id="pd-category"></p>
+        <h1 id="pd-title"></h1>
+        <p class="pd-price" id="pd-price"></p>
+        <p class="pd-desc" id="pd-desc"></p>
+        <p class="pd-stock" id="pd-stock"></p>
+        <div class="pd-actions">
+          <div class="qty-stepper" aria-label="Quantity">
+            <button type="button" id="pd-qty-minus" aria-label="Decrease quantity">−</button>
+            <span id="pd-qty-val">1</span>
+            <button type="button" id="pd-qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="pd-add-btn">Add to bag</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- CART & CHECKOUT DRAWER -->
+  <dialog id="cart-dialog" class="drawer-dialog" closedby="any" aria-labelledby="cart-title">
+    <div class="drawer-header">
+      <h1 id="cart-title">Shopping bag</h1>
+      <button type="button" class="dialog-close" data-close-dialog="cart-dialog" aria-label="Close bag">×</button>
+    </div>
+
+    <div class="drawer-body" id="cart-body"></div>
+
+    <form id="checkout-form" class="checkout-panel" hidden>
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <strong id="cart-subtotal">₹0</strong>
+      </div>
+      <div class="summary-row muted">
+        <span>Delivery</span>
+        <span id="cart-shipping">Free</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <strong id="cart-total">₹0</strong>
+      </div>
+
+      <div class="field">
+        <label for="checkout-address">Delivery address</label>
+        <textarea id="checkout-address" name="shippingAddress" rows="2" required autocomplete="street-address" placeholder="House no., street, city, PIN"></textarea>
+      </div>
+
+      <fieldset class="payment-methods">
+        <legend>Simulated payment method</legend>
+        <label class="radio-option">
+          <input type="radio" name="paymentMethod" value="UPI" checked>
+          <span>UPI</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="paymentMethod" value="CARD">
+          <span>Card (demo)</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="paymentMethod" value="NET_BANKING">
+          <span>Net Banking</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="paymentMethod" value="COD">
+          <span>Cash on Delivery</span>
+        </label>
+      </fieldset>
+      <p class="helper-note">Learning simulation only — no real card or bank details are collected.</p>
+
+      <button type="submit" class="btn btn-primary btn-block" id="place-order-btn">Place order</button>
+    </form>
+  </dialog>
+
+  <!-- AUTH MODAL (SIGN IN / REGISTER) -->
+  <dialog id="auth-dialog" class="modal-dialog auth-modal" closedby="any" aria-labelledby="auth-title">
+    <button type="button" class="dialog-close" data-close-dialog="auth-dialog" aria-label="Close account dialog">×</button>
+    <h1 id="auth-title">Welcome to CartNest</h1>
+
+    <div class="auth-tabs" role="tablist" aria-label="Account options">
+      <button type="button" role="tab" class="auth-tab is-active" data-auth-tab="login" aria-selected="true">Sign in</button>
+      <button type="button" role="tab" class="auth-tab" data-auth-tab="register" aria-selected="false">Create account</button>
+    </div>
+
+    <form id="login-form" class="modal-form">
+      <div class="field">
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" name="email" required autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" autofocus>
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <div class="pw-wrap">
+          <input id="login-password" type="password" name="password" required autocomplete="current-password">
+          <button type="button" class="pw-toggle" data-toggle-pw="login-password" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <p class="form-error" id="login-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+      <button type="button" class="btn btn-quiet btn-block" id="demo-fill-btn">Fill sample customer account</button>
+    </form>
+
+    <form id="register-form" class="modal-form" hidden>
+      <div class="field">
+        <label for="reg-name">Full name</label>
+        <input id="reg-name" type="text" name="name" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="reg-email">Email</label>
+        <input id="reg-email" type="email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="reg-password">Password (4+ characters)</label>
+        <div class="pw-wrap">
+          <input id="reg-password" type="password" name="password" required minlength="4" autocomplete="new-password">
+          <button type="button" class="pw-toggle" data-toggle-pw="reg-password" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="reg-phone">Phone number</label>
+        <input id="reg-phone" type="tel" name="phone" autocomplete="tel" placeholder="9876543210">
+      </div>
+      <div class="field">
+        <label for="reg-address">Delivery address</label>
+        <textarea id="reg-address" name="address" rows="2" autocomplete="street-address" placeholder="Street, city, state"></textarea>
+      </div>
+      <p class="form-error" id="register-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block">Create account</button>
+    </form>
+
+    <div id="signed-in-panel" class="signed-in-panel" hidden>
+      <p class="account-summary" id="signed-in-summary"></p>
+      <button type="button" class="btn btn-secondary btn-block" id="logout-btn">Sign out</button>
+    </div>
+  </dialog>
+
+  <!-- ADD / EDIT PRODUCT MODAL -->
+  <dialog id="product-form-dialog" class="modal-dialog" closedby="any" aria-labelledby="pf-title">
+    <button type="button" class="dialog-close" data-close-dialog="product-form-dialog" aria-label="Close product form">×</button>
+    <h1 id="pf-title">Add product</h1>
+    <form id="product-form" class="modal-form">
+      <input type="hidden" id="pf-id">
+      <div class="field">
+        <label for="pf-name">Product name</label>
+        <input id="pf-name" type="text" required placeholder="e.g. HP Pavilion Laptop" autofocus>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="pf-category">Category</label>
+          <select id="pf-category">
+            <option value="Laptops">Laptops</option>
+            <option value="Audio">Audio</option>
+            <option value="Wearables">Wearables</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Electronics">Electronics</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pf-price">Price (₹)</label>
+          <input id="pf-price" type="number" step="0.01" min="1" required placeholder="55000">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="pf-qty">Stock quantity</label>
+          <input id="pf-qty" type="number" min="0" required placeholder="10">
+        </div>
+        <div class="field">
+          <label for="pf-img">Image path (optional)</label>
+          <input id="pf-img" type="text" placeholder="/images/laptop-hp.jpg">
+        </div>
+      </div>
+      <div class="field">
+        <label for="pf-desc">Description</label>
+        <textarea id="pf-desc" rows="3" placeholder="Short product details customers should know..."></textarea>
+      </div>
+      <p class="form-error" id="pf-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close-dialog="product-form-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="pf-submit-btn">Save product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DELETE CONFIRM DIALOG -->
+  <dialog id="confirm-dialog" class="modal-dialog confirm-modal" aria-labelledby="confirm-title">
+    <h1 id="confirm-title">Delete this product?</h1>
+    <p id="confirm-message" class="confirm-copy">This will remove the item from MySQL permanently.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" id="confirm-cancel-btn" autofocus>Cancel</button>
+      <button type="button" class="btn btn-danger" id="confirm-ok-btn">Delete</button>
+    </div>
+  </dialog>
+
+  <!-- ACCESSIBLE TOAST REGION -->
+  <div id="toast-region" class="toast-region" role="region" aria-label="Notifications"></div>
+  <div id="aria-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
