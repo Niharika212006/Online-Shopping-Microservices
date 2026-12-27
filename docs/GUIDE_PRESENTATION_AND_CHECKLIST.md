@@ -6,23 +6,20 @@
 |---|---|---|---|
 | 1 | Complete Java Source Code (6 microservices) | Done | `discovery-server/`, `api-gateway/`, `product-service/`, `user-service/`, `order-service/`, `payment-service/` |
 | 2 | MySQL Database Schema & SQL Scripts | Done | `sql/01_create_databases.sql`, `sql/02_schema.sql`, `sql/03_sample_data.sql` |
-| 3 | Postman API Testing Collection & Results | Ready | `postman/Online-Shopping-Microservices.postman_collection.json` + `docs/api-test-results.json` *(import into Postman Desktop to take Postman UI screenshots)* |
+| 3 | Postman API Testing Collection & Screenshots | Done | `postman/Online-Shopping-Microservices.postman_collection.json`, `docs/postman-screenshots/` (7 PNG/JPGs), `docs/api-test-report.html`, `submissions/03_Postman_API_Testing_Screenshots.pdf` |
 | 4 | Microservices Architecture Diagram | Done | `docs/architecture-diagram.svg` (plus Mermaid diagram inside `docs/PROJECT_DOCUMENTATION.md`) |
-| 5 | Application Execution Screenshots | Done | `docs/screenshots/01-shop-home.png` through `05-eureka-registry.png` |
+| 5 | Application Execution Screenshots | Done | `docs/screenshots/01-shop-home.png` through `07-cart-checkout-drawer.png` |
 | 6 | Project Documentation | Done | `README.md`, `docs/PROJECT_DOCUMENTATION.md`, and this file |
-| 7 | Working Project Demonstration | Live | Storefront: `http://localhost:8085` · Eureka: `http://localhost:8761` |
+| 7 | Working Project Demonstration | Done | `submissions/07_Working_Project_Demonstration.pdf` · Storefront: `http://localhost:8085` · Eureka: `http://localhost:8761` |
 
-### Note on Postman Screenshots
-- Import `postman/Online-Shopping-Microservices.postman_collection.json` into **Postman Desktop** (`gatewayUrl` is already set to `http://localhost:8085`).
-- Hit **Send** on:
-  1. `POST http://localhost:8081/api/products` (Add Product — `201 Created`)
-  2. `GET http://localhost:8081/api/products` (List Products — `200 OK`)
-  3. `PUT http://localhost:8081/api/products/{id}` (Update Product — `200 OK`)
-  4. `DELETE http://localhost:8081/api/products/{id}` (Delete Product — `204 No Content`)
-  5. `POST http://localhost:8085/api/users/login` (Login — `200 OK`)
-  6. `POST http://localhost:8085/api/orders` (Order via OpenFeign — `201 Created`)
-  7. `GET http://localhost:8085/api/payments/order/1` (Payment record — `200 OK`)
-- Take screenshots of those responses to attach alongside `docs/screenshots/`.
+### Captured Postman Desktop Screenshots (`docs/postman-screenshots/`)
+1. `01_add_product.png` — `POST http://localhost:8081/api/products` (`201 Created`)
+2. `02_get_all_products.png` — `GET http://localhost:8081/api/products` (`200 OK`)
+3. `03_update_product.png` — `PUT http://localhost:8081/api/products/1` (`200 OK`)
+4. `04_delete_product.png` — `DELETE http://localhost:8081/api/products/1` (`204 No Content`)
+5. `05_user_login.png` — `POST http://localhost:8085/api/users/login` (`200 OK`)
+6. `06_place_order.png` — `POST http://localhost:8085/api/orders` (`201 Created`)
+7. `07_get_all_payments.jpg` — `GET http://localhost:8085/api/payments` (`200 OK`)
 
 ---
 

@@ -1,4 +1,0 @@
-$kind: http-request
-method: DELETE
-url: '{{productUrl}}/api/products/1'
-order: 5000

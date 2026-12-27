@@ -1,5 +1,7 @@
 .env
 .postman/
+postman/collections/
+postman/globals/
 target/
 *.class
 *.log

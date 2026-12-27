@@ -1,4 +1,0 @@
-$kind: http-request
-method: DELETE
-url: '{{gatewayUrl}}/api/users/3'
-order: 6000
