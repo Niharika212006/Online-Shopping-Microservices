@@ -1,0 +1,16 @@
+$kind: http-request
+method: POST
+url: '{{gatewayUrl}}/api/orders'
+order: 1000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "userId": 1,
+      "productId": 2,
+      "quantity": 1,
+      "shippingAddress": "42 MG Road, Bengaluru",
+      "paymentMethod": "UPI"
+    }

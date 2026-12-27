@@ -1,0 +1,4 @@
+$kind: http-request
+method: GET
+url: '{{gatewayUrl}}/api/users'
+order: 3000

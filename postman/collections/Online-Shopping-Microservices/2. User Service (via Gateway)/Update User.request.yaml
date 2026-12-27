@@ -1,0 +1,15 @@
+$kind: http-request
+method: PUT
+url: '{{gatewayUrl}}/api/users/1'
+order: 5000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Aarav Sharma",
+      "email": "aarav.sharma@example.com",
+      "phone": "9876543210",
+      "address": "42 MG Road, Bengaluru, Karnataka"
+    }

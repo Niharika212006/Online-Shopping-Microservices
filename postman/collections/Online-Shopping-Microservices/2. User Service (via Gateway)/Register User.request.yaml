@@ -1,0 +1,16 @@
+$kind: http-request
+method: POST
+url: '{{gatewayUrl}}/api/users'
+order: 1000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Kiran Patel",
+      "email": "kiran.patel@example.com",
+      "password": "kiran123",
+      "phone": "9898989898",
+      "address": "14 Indiranagar, Bengaluru"
+    }

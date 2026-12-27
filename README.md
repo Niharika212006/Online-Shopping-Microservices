@@ -69,13 +69,33 @@ Online-Shopping-Microservices/
 
 ---
 
+## Postman Desktop API Testing Screenshots
+
+| Add Product (`201 Created`) | Get All Products (`200 OK`) |
+|---|---|
+| ![Postman Add Product](docs/postman-screenshots/01_add_product.png) | ![Postman Get All Products](docs/postman-screenshots/02_get_all_products.png) |
+
+| Update Product (`200 OK`) | Delete Product (`204 No Content`) |
+|---|---|
+| ![Postman Update Product](docs/postman-screenshots/03_update_product.png) | ![Postman Delete Product](docs/postman-screenshots/04_delete_product.png) |
+
+| User Login via Gateway (`200 OK`) | Place Order via OpenFeign (`201 Created`) |
+|---|---|
+| ![Postman Login User](docs/postman-screenshots/05_user_login.png) | ![Postman Place Order](docs/postman-screenshots/06_place_order.png) |
+
+**Get All Payments via Gateway (`200 OK`):**
+
+![Postman Get All Payments](docs/postman-screenshots/07_get_all_payments.jpg)
+
+---
+
 ## Submission Deliverables (7 Separate PDFs)
 
 All required submission PDFs are included inside [`submissions/`](submissions/):
 
 1. [`01_Complete_Java_Source_Code.pdf`](submissions/01_Complete_Java_Source_Code.pdf) — Source code, configs, Feign clients, and Dockerfiles for all 6 modules
 2. [`02_MySQL_Database_Schema_and_SQL_Scripts.pdf`](submissions/02_MySQL_Database_Schema_and_SQL_Scripts.pdf) — Schema design, SQL scripts, and live MySQL 8.4 table/row outputs
-3. [`03_Postman_API_Testing_Screenshots.pdf`](submissions/03_Postman_API_Testing_Screenshots.pdf) — Request/response test evidence for all 17 passing endpoints
+3. [`03_Postman_API_Testing_Screenshots.pdf`](submissions/03_Postman_API_Testing_Screenshots.pdf) — Real Postman Desktop screenshots + 17/17 endpoint summary table
 4. [`04_Microservices_Architecture_Diagram.pdf`](submissions/04_Microservices_Architecture_Diagram.pdf) — Architecture diagram, OpenFeign sequence diagram, and routing table
 5. [`05_Application_Execution_Screenshots.pdf`](submissions/05_Application_Execution_Screenshots.pdf) — Full storefront, modal, dashboard, and Eureka screenshots
 6. [`06_Project_Documentation.pdf`](submissions/06_Project_Documentation.pdf) — Detailed project report, tech stack, security notes, challenges, and future scope

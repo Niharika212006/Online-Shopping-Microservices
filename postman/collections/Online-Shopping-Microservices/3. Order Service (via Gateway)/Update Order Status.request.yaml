@@ -1,0 +1,12 @@
+$kind: http-request
+method: PUT
+url: '{{gatewayUrl}}/api/orders/1/status'
+order: 4000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "SHIPPED"
+    }
